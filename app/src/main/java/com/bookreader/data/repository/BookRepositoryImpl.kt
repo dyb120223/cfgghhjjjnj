@@ -7,6 +7,7 @@ import com.bookreader.data.local.BookEntity
 import com.bookreader.data.parser.EpubParser
 import com.bookreader.data.parser.PdfParser
 import com.bookreader.data.parser.TxtParser
+import com.bookreader.data.parser.mobi.MobiParser
 import com.bookreader.domain.model.Book
 import com.bookreader.domain.model.BookFormat
 import com.bookreader.domain.model.BookMetadata
@@ -27,7 +28,8 @@ class BookRepositoryImpl @Inject constructor(
     private val bookDao: BookDao,
     private val epubParser: EpubParser,
     private val txtParser: TxtParser,
-    private val pdfParser: PdfParser
+    private val pdfParser: PdfParser,
+    private val mobiParser: MobiParser
 ) : BookRepository {
 
     private val booksDir: File by lazy {
@@ -118,6 +120,7 @@ class BookRepositoryImpl @Inject constructor(
                 BookFormat.EPUB -> epubParser.parseMetadata(filePath)
                 BookFormat.TXT -> txtParser.parseMetadata(filePath)
                 BookFormat.PDF -> pdfParser.parseMetadata(filePath)
+                BookFormat.MOBI, BookFormat.AZW3 -> mobiParser.parseMetadata(filePath)
                 else -> Result.failure(Exception("Unsupported format"))
             }
         } catch (e: Exception) {

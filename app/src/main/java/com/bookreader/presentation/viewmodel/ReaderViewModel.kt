@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.bookreader.data.parser.EpubParser
 import com.bookreader.data.parser.PdfParser
 import com.bookreader.data.parser.TxtParser
+import com.bookreader.data.parser.mobi.MobiParser
 import com.bookreader.domain.model.Book
 import com.bookreader.domain.model.BookFormat
 import com.bookreader.domain.model.Chapter
@@ -45,6 +46,7 @@ class ReaderViewModel @Inject constructor(
     private val epubParser: EpubParser,
     private val txtParser: TxtParser,
     private val pdfParser: PdfParser,
+    private val mobiParser: MobiParser,
     private val updateReadingProgressUseCase: UpdateReadingProgressUseCase
 ) : ViewModel() {
 
@@ -99,6 +101,14 @@ class ReaderViewModel @Inject constructor(
                         _uiState.update { it.copy(chapters = chapters) }
                     }
                 }
+                BookFormat.MOBI, BookFormat.AZW3 -> {
+                    mobiParser.getChapterList(book.filePath).onSuccess { chapterPairs ->
+                        val chapters = chapterPairs.mapIndexed { index, (title, startPage) ->
+                            Chapter(id = index.toString(), title = title, index = index, startPage = startPage, endPage = startPage)
+                        }
+                        _uiState.update { it.copy(chapters = chapters) }
+                    }
+                }
                 else -> {}
             }
         }
@@ -111,6 +121,7 @@ class ReaderViewModel @Inject constructor(
             val result = when (book.format) {
                 BookFormat.EPUB -> epubParser.getContent(book.filePath, page)
                 BookFormat.TXT -> txtParser.getContent(book.filePath, page)
+                BookFormat.MOBI, BookFormat.AZW3 -> mobiParser.getContent(book.filePath, page)
                 else -> Result.failure(Exception("Unsupported format"))
             }
             
@@ -118,6 +129,7 @@ class ReaderViewModel @Inject constructor(
                 val totalPages = when (book.format) {
                     BookFormat.EPUB -> _uiState.value.chapters.size
                     BookFormat.TXT -> txtParser.getTotalPages(book.filePath)
+                    BookFormat.MOBI, BookFormat.AZW3 -> mobiParser.getTotalPages(book.filePath)
                     else -> 0
                 }
                 _uiState.update { 
