@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BookReader</string>
+    <string name="bookshelf">书架</string>
+    <string name="settings">设置</string>
+    <string name="search_hint">搜索书名或作者</string>
+    <string name="import_book">导入书籍</string>
+    <string name="delete_book">删除</string>
+    <string name="confirm_delete">确认删除</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确认</string>
+    <string name="grid_view">网格视图</string>
+    <string name="list_view">列表视图</string>
+    <string name="local_upload">局域网上传</string>
+    <string name="upload_address">上传地址</string>
+    <string name="uploading">上传中…</string>
+    <string name="upload_success">上传成功</string>
+    <string name="upload_failed">上传失败</string>
+    <string name="no_books">书架为空，点击+导入书籍</string>
+    <string name="unknown_author">未知作者</string>
+    <string name="font_size">字体大小</string>
+    <string name="background_mode">背景模式</string>
+    <string name="white_bg">白色</string>
+    <string name="sepia_bg">米黄</string>
+    <string name="dark_bg">深色</string>
+    <string name="line_spacing">行间距</string>
+    <string name="reading_settings">阅读设置</string>
+    <string name="about">关于</string>
+    <string name="version">版本 1.0.0</string>
+    <string name="no_result">未找到结果</string>
+    <string name="loading">加载中…</string>
+    <string name="error_loading_book">加载书籍失败</string>
+    <string name="error_parsing_book">解析书籍失败</string>
+    <string name="chapter">章节</string>
+    <string name="table_of_contents">目录</string>
+</resources>
