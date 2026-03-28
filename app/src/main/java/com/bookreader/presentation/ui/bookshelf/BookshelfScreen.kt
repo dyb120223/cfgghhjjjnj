@@ -49,6 +49,10 @@ fun BookshelfScreen(
         }
     }
 
+    val supportedTypes = arrayOf(
+        "*/*"
+    )
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -68,18 +72,10 @@ fun BookshelfScreen(
                 )
             )
         },
-        floatingActionButton = {
+                floatingActionButton = {
             FloatingActionButton(
                 onClick = {
-                    filePickerLauncher.launch(arrayOf(
-                        "application/epub+zip",
-                        "application/pdf",
-                        "text/plain",
-                        "application/x-mobipocket-ebook",
-                        "application/vnd.amazon.ebook",
-                        "image/vnd.djvu",
-                        "application/octet-stream"
-                    ))
+                    filePickerLauncher.launch(supportedTypes)
                 },
                 containerColor = Primary
             ) {

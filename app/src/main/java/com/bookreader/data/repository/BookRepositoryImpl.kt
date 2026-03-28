@@ -141,7 +141,7 @@ class BookRepositoryImpl @Inject constructor(
         return try {
             BookFormat.valueOf(ext)
         } catch (e: Exception) {
-            BookFormat.TXT
+            throw Exception("不支持的文件格式: $ext")
         }
     }
 
